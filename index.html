@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sir Scrooge's Time Vault</title>
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold-dark: #C9A227;
+    --gold-light: #FFED4E;
+    --gold-deep: #8B6914;
+    --vault: #0a0a0a;
+    --vault-mid: #141414;
+    --vault-light: #1f1f1f;
+    --burgundy: #6B0F0F;
+    --burgundy-bright: #B22222;
+    --cream: #FFF8DC;
+    --bandit: #6B0F8F;
+    --red: #E11D48;
+    --green: #10B981;
+    --paper: #F5E6D3;
+    --paper-edge: #D4B98A;
+    --ink: #1a1a1a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: radial-gradient(ellipse at top, #1f1f1f 0%, #050505 100%);
+    color: var(--cream);
+    min-height: 100vh;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 25%, rgba(255,215,0,0.06) 0%, transparent 35%),
+      radial-gradient(circle at 85% 75%, rgba(255,215,0,0.04) 0%, transparent 40%),
+      repeating-linear-gradient(45deg, transparent 0px, transparent 20px, rgba(255,215,0,0.015) 20px, rgba(255,215,0,0.015) 21px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ============ HEADER ============ */
+  header.vault-header {
+    position: relative;
+    z-index: 2;
+    padding: 36px 24px 28px;
+    text-align: center;
+    border-bottom: 3px double var(--gold-dark);
+    background: linear-gradient(180deg, rgba(20,15,0,0.6) 0%, transparent 100%);
+  }
+  .crest {
+    display: inline-block;
+    font-size: 56px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 2px 8px rgba(255,215,0,0.4));
+  }
+  h1.title {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 0 var(--gold-deep), 0 4px 12px rgba(255,215,0,0.3);
+    margin-bottom: 6px;
+  }
+  h1.title .ampersand { color: var(--cream); font-style: italic; font-weight: 400; }
+  .subtitle {
+    font-size: 16px;
+    color: var(--paper-edge);
+    font-style: italic;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .byline {
+    font-size: 13px;
+    color: #666;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* ============ MAIN ============ */
+  main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px 60px; }
+
+  .act {
+    background: linear-gradient(180deg, var(--vault-light) 0%, var(--vault-mid) 100%);
+    border: 1px solid var(--gold-dark);
+    border-radius: 12px;
+    padding: 36px 32px;
+    margin: 40px 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,215,0,0.15);
+    position: relative;
+  }
+  .act::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: 30px; right: 30px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+    border-radius: 2px;
+  }
+
+  .act-label {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border: 1px solid var(--gold-dark);
+    border-radius: 4px;
+    background: rgba(255,215,0,0.05);
+  }
+  .act-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 16px;
+    font-family: 'Playfair Display', 'Georgia', serif;
+  }
+  .act-intro {
+    font-size: 17px;
+    color: var(--paper-edge);
+    max-width: 760px;
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+
+  /* ============ ACT 1: THE BET ============ */
+  .bet-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .door {
+    background: linear-gradient(180deg, var(--vault) 0%, #000 100%);
+    border: 3px solid var(--gold-dark);
+    border-radius: 16px;
+    padding: 36px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+  .door:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(255,215,0,0.25);
+  }
+  .door.picked {
+    border-color: var(--gold);
+    box-shadow: 0 0 30px rgba(255,215,0,0.5), inset 0 0 30px rgba(255,215,0,0.15);
+  }
+  .door-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .door-icon { font-size: 80px; margin: 8px 0; }
+  .door-prize {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', 'Georgia', serif;
+  }
+  .door-when {
+    font-size: 18px;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  .verdict {
+    margin-top: 32px;
+    padding: 28px;
+    background: linear-gradient(180deg, rgba(139,0,0,0.18) 0%, rgba(0,0,0,0.6) 100%);
+    border: 2px solid var(--burgundy-bright);
+    border-radius: 12px;
+    display: none;
+    animation: fadeIn 0.6s ease-out;
+  }
+  .verdict.show { display: block; }
+  .verdict h3 {
+    font-size: 24px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .verdict p { font-size: 16px; color: var(--cream); margin-bottom: 10px; }
+  .verdict .quote {
+    font-style: italic;
+    color: var(--paper-edge);
+    border-left: 3px solid var(--gold);
+    padding-left: 14px;
+    margin: 16px 0;
+    font-size: 16px;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ ACT 2: THE TWO STACKS ============ */
+  .stacks-stage {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    gap: 16px;
+    align-items: end;
+    margin: 32px 0 24px;
+    min-height: 460px;
+  }
+  .stack-col {
+    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 100%);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .stack-col h4 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .stack-col.face h4 { color: #ddd; }
+  .stack-col.pv h4 { color: var(--gold); }
+  .stack-sub {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+  .stack-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1px;
+    padding: 8px 0;
+  }
+  .coin-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 2px 4px;
+    transition: all 0.4s ease-out;
+  }
+  .coin-row .yr-label {
+    font-size: 10px;
+    color: #666;
+    min-width: 32px;
+    text-align: right;
+  }
+  .coin-bar {
+    height: 14px;
+    background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 40%, var(--gold-dark) 100%);
+    border-radius: 7px;
+    border: 1px solid var(--gold-deep);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: all 0.5s cubic-bezier(0.4, 0.0, 0.2, 1);
+    position: relative;
+  }
+  .stack-col.pv .coin-bar {
+    background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 40%, var(--gold-dark) 100%);
+    opacity: 0.95;
+  }
+  .coin-row .val {
+    font-size: 10px;
+    color: #aaa;
+    min-width: 40px;
+    text-align: left;
+  }
+  .stack-total {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #444;
+  }
+  .stack-total .label {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .stack-total .num {
+    font-size: 30px;
+    font-weight: 700;
+    font-family: 'Playfair Display', 'Georgia', serif;
+  }
+  .stack-col.face .stack-total .num { color: var(--cream); }
+  .stack-col.pv .stack-total .num { color: var(--gold); }
+
+  /* The bandit column */
+  .bandit-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+  }
+  .bandit-icon {
+    font-size: 48px;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 10px rgba(225,29,72,0.5));
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+  }
+  .bandit-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-top: 8px;
+    font-weight: 700;
+  }
+  .bandit-stole {
+    margin-top: 14px;
+    padding: 8px 6px;
+    background: rgba(225,29,72,0.15);
+    border: 1px dashed var(--red);
+    border-radius: 8px;
+  }
+  .bandit-stole .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--red);
+    font-family: 'Playfair Display', 'Georgia', serif;
+  }
+  .bandit-stole .pct {
+    font-size: 12px;
+    color: #ff8fa3;
+    margin-top: 2px;
+  }
+
+  /* ============ ACT 3: THE DIAL ============ */
+  .dial-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 16px;
+  }
+  .dial-controls {
+    background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.7) 100%);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .dial {
+    margin-bottom: 22px;
+  }
+  .dial-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .dial-label .name {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--paper-edge);
+  }
+  .dial-label .value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    font-family: 'Playfair Display', 'Georgia', serif;
+  }
+  .dial input[type="range"] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: linear-gradient(90deg, var(--gold-deep) 0%, var(--gold) 100%);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+  }
+  .dial input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px; height: 22px;
+    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold-dark));
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  .dial input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px;
+    background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold-dark));
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  .dial-tick-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #666;
+    margin-top: 4px;
+  }
+
+  .ledger {
+    background:
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-edge) 100%);
+    color: var(--ink);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.4);
+    border: 2px solid var(--gold-deep);
+    position: relative;
+    font-family: 'Georgia', serif;
+  }
+  .ledger::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px dashed var(--gold-deep);
+    border-radius: 8px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .ledger h4 {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: var(--ink);
+    text-align: center;
+    font-style: italic;
+  }
+  .ledger .stamp {
+    text-align: center;
+    font-size: 10px;
+    color: #8B0000;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .ledger-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 4px;
+    border-bottom: 1px dotted #aaa;
+    font-size: 14px;
+  }
+  .ledger-row .lbl { color: #333; }
+  .ledger-row .num { font-weight: 700; font-family: 'Playfair Display', 'Georgia', serif; }
+  .ledger-row.headline {
+    font-size: 17px;
+    background: rgba(139,0,0,0.08);
+    padding: 12px 8px;
+    border-radius: 6px;
+    margin: 10px 0 0;
+    border: none;
+  }
+  .ledger-row.headline .lbl { color: var(--burgundy); font-weight: 700; }
+  .ledger-row.headline .num { color: var(--burgundy); font-size: 22px; }
+  .ledger-row.gap {
+    background: rgba(225,29,72,0.15);
+    border-radius: 6px;
+    margin-top: 8px;
+    padding: 12px 8px;
+    border: none;
+  }
+  .ledger-row.gap .lbl { color: var(--red); font-weight: 700; }
+  .ledger-row.gap .num { color: var(--red); font-weight: 700; font-size: 18px; }
+  .ledger-warn {
+    margin-top: 14px;
+    padding: 10px;
+    background: rgba(139,0,0,0.08);
+    border-left: 4px solid var(--burgundy-bright);
+    font-size: 13px;
+    font-style: italic;
+    color: #4a0000;
+    border-radius: 4px;
+  }
+
+  /* ============ ACT 4: THREE REASONS ============ */
+  .reasons-stage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .reason {
+    background: linear-gradient(180deg, var(--vault) 0%, #050505 100%);
+    border: 1px solid var(--gold-dark);
+    border-radius: 12px;
+    padding: 28px 22px;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .reason:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(255,215,0,0.18);
+  }
+  .reason-icon { font-size: 64px; margin-bottom: 12px; }
+  .reason-name {
+    font-size: 18px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .reason-body { font-size: 14px; color: var(--paper-edge); line-height: 1.6; }
+  .reason-example {
+    margin-top: 14px;
+    padding: 12px;
+    background: rgba(255,215,0,0.06);
+    border-left: 3px solid var(--gold);
+    text-align: left;
+    font-size: 13px;
+    color: var(--cream);
+    font-style: italic;
+    border-radius: 4px;
+  }
+
+  /* ============ ACT 5: CLV CONNECTION ============ */
+  .clv-stage {
+    background:
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-edge) 100%);
+    color: var(--ink);
+    padding: 32px;
+    border-radius: 14px;
+    border: 3px double var(--burgundy);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.7);
+    position: relative;
+    margin-top: 24px;
+  }
+  .clv-stage::before {
+    content: 'TYCOON\'S LAW';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--burgundy);
+    color: var(--gold);
+    padding: 4px 18px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    border-radius: 4px;
+    border: 1px solid var(--gold);
+    font-weight: 700;
+  }
+  .clv-formula {
+    text-align: center;
+    padding: 18px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 10px;
+    margin: 16px 0;
+    font-family: 'Playfair Display', 'Georgia', serif;
+  }
+  .clv-formula .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #666;
+    margin-bottom: 6px;
+  }
+  .clv-formula.naive { border: 2px solid var(--burgundy-bright); background: rgba(178,34,34,0.06); }
+  .clv-formula.real { border: 2px solid var(--green); background: rgba(16,185,129,0.08); }
+  .clv-formula .eq { font-size: 18px; color: var(--ink); margin-bottom: 8px; }
+  .clv-formula .answer {
+    font-size: 32px;
+    font-weight: 700;
+  }
+  .clv-formula.naive .answer { color: var(--burgundy); }
+  .clv-formula.real .answer { color: #065f46; }
+  .clv-stage p { color: #333; font-size: 15px; margin-bottom: 12px; }
+  .clv-stage h4 { color: var(--burgundy); font-size: 20px; margin-bottom: 8px; font-style: italic; }
+  .clv-mistake-cite {
+    margin-top: 18px;
+    padding: 12px 14px;
+    background: rgba(139,0,0,0.05);
+    border: 1px dashed var(--burgundy);
+    border-radius: 8px;
+    font-size: 13px;
+    color: #4a0000;
+    font-style: italic;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #555;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border-top: 1px solid #1a1a1a;
+    margin-top: 40px;
+  }
+
+  /* ============ FLOATING COINS BACKGROUND ============ */
+  .coin-rain {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .raincoin {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0.12;
+    animation: fall 14s linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 860px) {
+    h1.title { font-size: 30px; letter-spacing: 2px; }
+    .act { padding: 22px 18px; }
+    .act-title { font-size: 22px; }
+    .bet-stage { grid-template-columns: 1fr; }
+    .door-prize { font-size: 32px; }
+    .stacks-stage { grid-template-columns: 1fr; gap: 12px; min-height: auto; }
+    .bandit-col { flex-direction: row; padding: 16px; }
+    .bandit-stole { margin: 0 0 0 18px; }
+    .dial-stage { grid-template-columns: 1fr; }
+    .reasons-stage { grid-template-columns: 1fr; }
+    .clv-stage { padding: 22px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="coin-rain" id="coinRain"></div>
+
+<header class="vault-header">
+  <div class="crest">&#127942; &#129418; &#128176;</div>
+  <h1 class="title">Sir Scrooge's <span class="ampersand">&amp;</span> The Time Vault</h1>
+  <div class="subtitle">Why a Dirham Today Beats a Dirham Tomorrow</div>
+  <div class="byline">Customer Lifetime Value &middot; Prof. Dr. Markus Rach</div>
+</header>
+
+<main>
+
+<!-- ============ ACT 1: THE BET ============ -->
+<section class="act">
+  <span class="act-label">Round One</span>
+  <h2 class="act-title">The Old Tycoon's Bet</h2>
+  <p class="act-intro">
+    Sir Scrooge slides two velvet bags across the mahogany table. Both contain exactly <strong>AED 1,000</strong>. He lights his cigar, raises an eyebrow, and asks: <em>"Which bag do you want, my dear apprentice?"</em>
+  </p>
+
+  <div class="bet-stage">
+    <div class="door" id="doorA" onclick="pickDoor('A')">
+      <div class="door-label">Bag A</div>
+      <div class="door-icon">&#128184;</div>
+      <div class="door-prize">AED 1,000</div>
+      <div class="door-when">handed to you <strong>right now</strong></div>
+    </div>
+    <div class="door" id="doorB" onclick="pickDoor('B')">
+      <div class="door-label">Bag B</div>
+      <div class="door-icon">&#9203;</div>
+      <div class="door-prize">AED 1,000</div>
+      <div class="door-when">handed to you in <strong>10 years</strong></div>
+    </div>
+  </div>
+
+  <div class="verdict" id="verdict">
+    <h3 id="verdictHead"></h3>
+    <p id="verdictBody"></p>
+    <div class="quote">
+      "A coin in my paw today is a coin I can invest, spend, or stuff in my vault. A coin in 10 years is a promise. And promises rust." <br>
+      &mdash; Sir Scrooge, probably
+    </div>
+    <p><strong>Welcome to the time value of money.</strong> Every dirham has two prices: the number printed on it, and what it is actually worth once you put it on the timeline. Read on.</p>
+  </div>
+</section>
+
+<!-- ============ ACT 2: THE TWO STACKS ============ -->
+<section class="act">
+  <span class="act-label">Round Two</span>
+  <h2 class="act-title">Two Coin Stacks, One Customer</h2>
+  <p class="act-intro">
+    Imagine a loyal customer who pays you <strong>AED 200 of gross profit</strong> every year for <strong>10 years</strong>. The marketing team adds it up: AED 200 &times; 10 = AED 2,000. The finance team disagrees. Watch what happens when we lay both views side by side.
+  </p>
+
+  <div class="stacks-stage">
+
+    <div class="stack-col face">
+      <h4>Face Value</h4>
+      <div class="stack-sub">Marketing view &middot; just add them up</div>
+      <div class="stack-area" id="faceStack"></div>
+      <div class="stack-total">
+        <div class="label">Sum</div>
+        <div class="num" id="faceTotal">AED 2,000</div>
+      </div>
+    </div>
+
+    <div class="bandit-col">
+      <div class="bandit-icon">&#128369;</div>
+      <div class="bandit-label">The Time Bandit</div>
+      <div class="bandit-stole">
+        <div class="num" id="banditNum">&minus;AED 771</div>
+        <div class="pct" id="banditPct">38.6% gone</div>
+      </div>
+    </div>
+
+    <div class="stack-col pv">
+      <h4>Present Value</h4>
+      <div class="stack-sub">Finance view &middot; discount each year</div>
+      <div class="stack-area" id="pvStack"></div>
+      <div class="stack-total">
+        <div class="label">What it is really worth today</div>
+        <div class="num" id="pvTotal">AED 1,229</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 24px; padding: 20px; background: rgba(0,0,0,0.3); border-left: 4px solid var(--gold); border-radius: 8px;">
+    <p style="font-size: 15px; color: var(--cream); margin-bottom: 6px;">
+      <strong style="color: var(--gold);">Look at the right stack.</strong> Each bar is the same AED 200 of profit, but the older the year, the shorter the bar. That is not a rounding error. That is the Time Bandit shaving off real value because money in Year 10 is a worse deal than money in Year 1.
+    </p>
+    <p style="font-size: 13px; color: var(--paper-edge); font-style: italic; margin-top: 8px;">
+      Discount rate used here: <strong>10% per year</strong>. Change it on the next dial to see the bandit work harder or barely show up.
+    </p>
+  </div>
+
+</section>
+
+<!-- ============ ACT 3: THE DIAL ============ -->
+<section class="act">
+  <span class="act-label">Round Three</span>
+  <h2 class="act-title">Turn the Dial. Watch the Vault.</h2>
+  <p class="act-intro">
+    Three knobs control how much the Time Bandit takes. Play with them. Watch the ledger on the right update live. Try setting the discount rate to <strong>0%</strong> (no time value at all) and then to <strong>20%</strong> (a risky startup) to see the extremes.
+  </p>
+
+  <div class="dial-stage">
+
+    <div class="dial-controls">
+
+      <div class="dial">
+        <div class="dial-label">
+          <span class="name">Annual Customer Profit</span>
+          <span class="value" id="vProfit">AED 200</span>
+        </div>
+        <input type="range" id="profit" min="50" max="500" step="10" value="200">
+        <div class="dial-tick-row"><span>50</span><span>200</span><span>500</span></div>
+      </div>
+
+      <div class="dial">
+        <div class="dial-label">
+          <span class="name">Customer Lifespan</span>
+          <span class="value" id="vYears">10 years</span>
+        </div>
+        <input type="range" id="years" min="3" max="15" step="1" value="10">
+        <div class="dial-tick-row"><span>3 yr</span><span>10 yr</span><span>15 yr</span></div>
+      </div>
+
+      <div class="dial">
+        <div class="dial-label">
+          <span class="name">Discount Rate (cost of money)</span>
+          <span class="value" id="vRate">10.0%</span>
+        </div>
+        <input type="range" id="rate" min="0" max="20" step="0.5" value="10">
+        <div class="dial-tick-row"><span>0%</span><span>10% (typical)</span><span>20%</span></div>
+      </div>
+
+      <div style="margin-top: 18px; padding: 14px; background: rgba(255,215,0,0.06); border: 1px dashed var(--gold-dark); border-radius: 8px; font-size: 13px; color: var(--paper-edge);">
+        <strong style="color: var(--gold);">Tip:</strong> 10% is the rule of thumb for a normal business. Startups use 15 to 25% because their future is shakier (more risk). Government bonds use 3 to 5% because they almost never default.
+      </div>
+
+    </div>
+
+    <div class="ledger">
+      <h4>Sir Scrooge's Ledger</h4>
+      <div class="stamp">&starf; Properly Discounted &starf;</div>
+
+      <div class="ledger-row">
+        <span class="lbl">Annual profit &times; lifespan</span>
+        <span class="num" id="lAnnual">AED 200 &times; 10</span>
+      </div>
+      <div class="ledger-row">
+        <span class="lbl">Discount rate</span>
+        <span class="num" id="lRate">10.0% per year</span>
+      </div>
+
+      <div class="ledger-row headline">
+        <span class="lbl">Face-value CLV</span>
+        <span class="num" id="lFace">AED 2,000</span>
+      </div>
+      <div class="ledger-row headline">
+        <span class="lbl">Present-value CLV</span>
+        <span class="num" id="lPV">AED 1,229</span>
+      </div>
+
+      <div class="ledger-row gap">
+        <span class="lbl">Time Bandit took</span>
+        <span class="num" id="lGap">AED 771 (38.6%)</span>
+      </div>
+
+      <div class="ledger-warn" id="lWarn">
+        Without discounting, you overstate this customer's value by <strong>62.7%</strong>. Quote that to your CFO and you will be looking for a new job.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ ACT 4: WHY TIME EATS MONEY ============ -->
+<section class="act">
+  <span class="act-label">Round Four</span>
+  <h2 class="act-title">Three Reasons Time Eats Money</h2>
+  <p class="act-intro">
+    The discount rate is not random. It is the price of three real things that all happen to money the longer you wait for it. Memorise these three. They are why CFOs and tycoons obsess over present value.
+  </p>
+
+  <div class="reasons-stage">
+
+    <div class="reason">
+      <div class="reason-icon">&#128293;</div>
+      <div class="reason-name">Inflation</div>
+      <div class="reason-body">
+        A 2015 dirham bought you a 12-minute Careem ride. The same dirham in 2025 buys you maybe 4 minutes. Prices went up. Your dirham did not.
+      </div>
+      <div class="reason-example">
+        <strong>Coffee test:</strong> a flat white in JBR was AED 18 in 2018. Same flat white is AED 28 today. You did not get a worse coffee. You just got a worse dirham.
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="reason-icon">&#128202;</div>
+      <div class="reason-name">Opportunity Cost</div>
+      <div class="reason-body">
+        If Sir Scrooge gives you AED 1,000 today, you can put it into an ADX index fund and earn ~7% per year. In 10 years you would have ~AED 1,967. Waiting 10 years for the same AED 1,000 means missing all of that.
+      </div>
+      <div class="reason-example">
+        <strong>Calendar test:</strong> every year of waiting is a year of investment returns you can never get back. Even a 5% savings account compounds.
+      </div>
+    </div>
+
+    <div class="reason">
+      <div class="reason-icon">&#9888;</div>
+      <div class="reason-name">Risk</div>
+      <div class="reason-body">
+        Promised AED 1,000 in 10 years? What if the company goes bankrupt? What if the customer churns? What if the contract gets cancelled? Future money is a probability, not a fact.
+      </div>
+      <div class="reason-example">
+        <strong>Startup test:</strong> a SaaS startup's customer might pay for 10 years, or might churn after 14 months. The further out you look, the less certain that profit shows up.
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 24px; padding: 20px; background: rgba(255,215,0,0.08); border: 1px solid var(--gold-dark); border-radius: 10px; text-align: center;">
+    <p style="font-size: 16px; color: var(--cream);">
+      <strong style="color: var(--gold);">Discount rate = price of inflation + price of opportunity cost + price of risk.</strong><br>
+      <span style="font-size: 14px; color: var(--paper-edge); font-style: italic;">All three squeezed into a single percentage. That is what we are deducting from future dirhams.</span>
+    </p>
+  </div>
+
+</section>
+
+<!-- ============ ACT 5: CLV CONNECTION ============ -->
+<section class="act">
+  <span class="act-label">Round Five</span>
+  <h2 class="act-title">Plug It Back Into CLV</h2>
+  <p class="act-intro">
+    Remember Mistake #2 from the CLV lecture? <em>"No discount rate applied."</em> This is what it actually means. Below is the same customer (AED 200 profit per year for 10 years) computed two ways.
+  </p>
+
+  <div class="clv-stage">
+
+    <h4>Same customer, two answers</h4>
+
+    <div class="clv-formula naive">
+      <div class="label">Naive CLV (what most marketers report)</div>
+      <div class="eq">AED 200 &nbsp;&times;&nbsp; 10 years &nbsp;=&nbsp;</div>
+      <div class="answer">AED 2,000</div>
+    </div>
+
+    <div class="clv-formula real">
+      <div class="label">Discounted CLV (what your CFO uses)</div>
+      <div class="eq">AED 200 &nbsp;&times;&nbsp; [(1 &minus; 1.10<sup>&minus;10</sup>) / 0.10] &nbsp;=&nbsp;</div>
+      <div class="answer">AED 1,229</div>
+    </div>
+
+    <p>
+      <strong>The naive number is 63% too high.</strong> If you set acquisition budget based on a CLV of AED 2,000 when the real value is AED 1,229, you will happily pay AED 1,500 to acquire a customer who only delivers AED 1,229 over their lifetime. You destroy value on every single new customer you sign up.
+    </p>
+
+    <p>
+      <strong>This is exactly why "no discount rate applied" is a top-five CLV mistake in the syllabus.</strong> Not because finance is being annoying. Because future money is genuinely worth less, and ignoring that means you are overspending right now.
+    </p>
+
+    <div class="clv-mistake-cite">
+      <strong>Reference:</strong> Session 5 &middot; "5 Mistakes when Working with the Customer Lifetime Value" &middot; Mistake #2: No discount rate applied.
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ============ TAKEAWAY ============ -->
+<section class="act" style="text-align: center; background: linear-gradient(180deg, var(--vault) 0%, #000 100%); border-color: var(--gold);">
+  <div style="font-size: 48px; margin-bottom: 12px;">&#128081;</div>
+  <h2 style="font-family: 'Playfair Display', 'Georgia', serif; font-size: 28px; color: var(--gold); margin-bottom: 16px;">The One Line to Remember</h2>
+  <p style="font-size: 22px; color: var(--cream); max-width: 720px; margin: 0 auto; font-style: italic;">
+    "A dirham today is worth more than a dirham tomorrow, because today's dirham can earn, can shop, and cannot go missing."
+  </p>
+  <p style="font-size: 14px; color: var(--paper-edge); margin-top: 18px; letter-spacing: 2px; text-transform: uppercase;">&mdash; Sir Scrooge's Law &mdash;</p>
+</section>
+
+</main>
+
+<footer>
+  Prof. Dr. Markus Rach
+</footer>
+
+<script>
+  // ============ ACT 1: THE BET ============
+  function pickDoor(which) {
+    document.getElementById('doorA').classList.remove('picked');
+    document.getElementById('doorB').classList.remove('picked');
+    document.getElementById('door' + which).classList.add('picked');
+    const v = document.getElementById('verdict');
+    const h = document.getElementById('verdictHead');
+    const b = document.getElementById('verdictBody');
+    v.classList.add('show');
+    if (which === 'A') {
+      h.innerHTML = '&#127881; You picked Bag A. Sir Scrooge nods approvingly.';
+      b.innerHTML = 'Correct. Anyone who picks Bag B is either a child who does not understand time, or a marketer who does not understand finance. AED 1,000 today is worth more than AED 1,000 in 10 years. Always.';
+    } else {
+      h.innerHTML = '&#129327; You picked Bag B. Sir Scrooge sighs and lights another cigar.';
+      b.innerHTML = 'Wrong. By choosing to wait 10 years for the same AED 1,000, you just gave Sir Scrooge a free loan of your money. He will invest your AED 1,000 today at 10%, end up with ~AED 2,594 in 10 years, hand you the AED 1,000 he originally promised, and keep AED 1,594 in profit. Welcome to how banks have made money for 400 years.';
+    }
+    v.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+
+  // ============ COIN RAIN ============
+  (function makeRain() {
+    const container = document.getElementById('coinRain');
+    const coins = ['&#128176;', '&#128181;', '&#129689;', '&#128184;'];
+    for (let i = 0; i < 18; i++) {
+      const c = document.createElement('div');
+      c.className = 'raincoin';
+      c.innerHTML = coins[Math.floor(Math.random() * coins.length)];
+      c.style.left = (Math.random() * 100) + '%';
+      c.style.animationDelay = (Math.random() * 14) + 's';
+      c.style.animationDuration = (10 + Math.random() * 8) + 's';
+      c.style.fontSize = (16 + Math.random() * 18) + 'px';
+      container.appendChild(c);
+    }
+  })();
+
+  // ============ ACT 2 + 3: STACKS AND DIAL ============
+  const profitEl = document.getElementById('profit');
+  const yearsEl = document.getElementById('years');
+  const rateEl = document.getElementById('rate');
+
+  const vProfit = document.getElementById('vProfit');
+  const vYears = document.getElementById('vYears');
+  const vRate = document.getElementById('vRate');
+
+  const faceStack = document.getElementById('faceStack');
+  const pvStack = document.getElementById('pvStack');
+  const faceTotal = document.getElementById('faceTotal');
+  const pvTotal = document.getElementById('pvTotal');
+  const banditNum = document.getElementById('banditNum');
+  const banditPct = document.getElementById('banditPct');
+
+  const lAnnual = document.getElementById('lAnnual');
+  const lRate = document.getElementById('lRate');
+  const lFace = document.getElementById('lFace');
+  const lPV = document.getElementById('lPV');
+  const lGap = document.getElementById('lGap');
+  const lWarn = document.getElementById('lWarn');
+
+  function fmt(n) {
+    return 'AED ' + Math.round(n).toLocaleString('en-US');
+  }
+
+  function update() {
+    const C = parseFloat(profitEl.value);
+    const N = parseInt(yearsEl.value);
+    const r = parseFloat(rateEl.value) / 100;
+
+    vProfit.textContent = fmt(C);
+    vYears.textContent = N + ' years';
+    vRate.textContent = (r * 100).toFixed(1) + '%';
+
+    // Face value
+    const face = C * N;
+    // Present value of annuity (cash at end of each year)
+    let pv = 0;
+    const pvByYear = [];
+    for (let t = 1; t <= N; t++) {
+      const yearPV = C / Math.pow(1 + r, t);
+      pv += yearPV;
+      pvByYear.push(yearPV);
+    }
+    const gap = face - pv;
+    const gapPct = (gap / face) * 100;
+    const overstate = (face / pv - 1) * 100;
+
+    faceTotal.textContent = fmt(face);
+    pvTotal.textContent = fmt(pv);
+    banditNum.innerHTML = '&minus;' + fmt(gap);
+    banditPct.textContent = gapPct.toFixed(1) + '% gone';
+
+    lAnnual.innerHTML = fmt(C) + ' &times; ' + N;
+    lRate.textContent = (r * 100).toFixed(1) + '% per year';
+    lFace.textContent = fmt(face);
+    lPV.textContent = fmt(pv);
+    lGap.textContent = fmt(gap) + ' (' + gapPct.toFixed(1) + '%)';
+
+    if (r === 0) {
+      lWarn.innerHTML = '<strong>Discount rate = 0%</strong> means you are pretending that money in Year 10 is the same as money today. Sir Scrooge calls this <em>amateur hour</em>.';
+    } else if (gapPct < 15) {
+      lWarn.innerHTML = 'Modest gap. At this low discount rate the bandit barely shows up. Reasonable for low-risk, low-inflation contexts (government bonds, big-bank annuities).';
+    } else if (gapPct < 35) {
+      lWarn.innerHTML = 'Typical corporate gap. Without discounting, you overstate this customer\'s value by <strong>' + overstate.toFixed(1) + '%</strong>. Worth challenging in any board meeting.';
+    } else {
+      lWarn.innerHTML = 'Severe gap. Without discounting, you overstate this customer\'s value by <strong>' + overstate.toFixed(1) + '%</strong>. Quote face-value CLV here and your CFO will personally throw you out.';
+    }
+
+    // Render face stack
+    faceStack.innerHTML = '';
+    pvStack.innerHTML = '';
+    const maxBarWidth = 92; // percent of stack-area width
+    for (let t = N; t >= 1; t--) {
+      // Face row
+      const fRow = document.createElement('div');
+      fRow.className = 'coin-row';
+      fRow.innerHTML = `<span class="yr-label">Yr ${t}</span><span class="coin-bar" style="width: ${maxBarWidth}%"></span><span class="val">${Math.round(C)}</span>`;
+      faceStack.appendChild(fRow);
+
+      // PV row
+      const yearPV = pvByYear[t - 1];
+      const widthPct = (yearPV / C) * maxBarWidth;
+      const pRow = document.createElement('div');
+      pRow.className = 'coin-row';
+      pRow.innerHTML = `<span class="yr-label">Yr ${t}</span><span class="coin-bar" style="width: ${widthPct}%"></span><span class="val">${Math.round(yearPV)}</span>`;
+      pvStack.appendChild(pRow);
+    }
+  }
+
+  profitEl.addEventListener('input', update);
+  yearsEl.addEventListener('input', update);
+  rateEl.addEventListener('input', update);
+  update();
+</script>
+
+</body>
+</html>
